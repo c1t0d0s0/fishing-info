@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { HourlyForecastItem } from "@/types/weather";
 import { getWeatherCodeInfo } from "@/lib/api/openMeteo";
 import { Clock, Sparkles, Navigation2, Crosshair } from "lucide-react";
+import DataSourceNote from "./DataSourceNote";
 
 interface HourlyForecastProps {
   hourly: HourlyForecastItem[];
+  isFallback: boolean;
+  isWaveEstimated: boolean;
 }
 
-export default function HourlyForecast({ hourly }: HourlyForecastProps) {
+export default function HourlyForecast({ hourly, isFallback, isWaveEstimated }: HourlyForecastProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const currentItemRef = useRef<HTMLDivElement>(null);
   const [currentHour, setCurrentHour] = useState<number>(new Date().getHours());
@@ -22,8 +25,13 @@ export default function HourlyForecast({ hourly }: HourlyForecastProps) {
     if (containerRef.current && currentItemRef.current) {
       const container = containerRef.current;
       const target = currentItemRef.current;
+      // offsetLeft はスクロール枠ではなく body からの距離になるため、表示位置の差から求める
+      const containerRect = container.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
       const scrollLeft =
-        target.offsetLeft - container.offsetWidth / 2 + target.offsetWidth / 2;
+        container.scrollLeft +
+        (targetRect.left - containerRect.left) -
+        (container.clientWidth - targetRect.width) / 2;
       container.scrollTo({
         left: Math.max(0, scrollLeft),
         behavior,
@@ -216,6 +224,12 @@ export default function HourlyForecast({ hourly }: HourlyForecastProps) {
           })}
         </div>
       </div>
+
+      <DataSourceNote
+        isFallback={isFallback}
+        isWaveEstimated={isWaveEstimated}
+        showTide={hourly.some((item) => item.tideHeight !== undefined)}
+      />
     </div>
   );
 }

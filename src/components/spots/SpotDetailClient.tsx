@@ -372,9 +372,13 @@ export default function SpotDetailClient({ spotId }: SpotDetailClientProps) {
         </div>
       </div>
 
-      {weatherData && <MarineWeatherCard weather={weatherData.current} />}
+      {weatherData && <MarineWeatherCard weather={weatherData.current} isFallback={weatherData.isFallback} isWaveEstimated={weatherData.isWaveEstimated} />}
       {weatherData && weatherData.hourly.length > 0 && (
-        <HourlyForecast hourly={weatherData.hourly} />
+        <HourlyForecast
+          hourly={weatherData.hourly}
+          isFallback={weatherData.isFallback}
+          isWaveEstimated={weatherData.isWaveEstimated}
+        />
       )}
 
       {/* Seasonal Target Fish Breakdown */}

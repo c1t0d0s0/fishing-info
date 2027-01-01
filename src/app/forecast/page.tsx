@@ -14,6 +14,7 @@ import {
 import { getTideBadgeColor, formatDateJp } from "@/lib/utils/formatters";
 import LocationSelector from "@/components/dashboard/LocationSelector";
 import TideGraphCard from "@/components/dashboard/TideGraphCard";
+import DataSourceNote from "@/components/dashboard/DataSourceNote";
 import {
   Calendar,
   Sparkles,
@@ -167,6 +168,15 @@ export default function ForecastPage() {
           );
         })}
       </div>
+      {weatherData && (
+        <DataSourceNote
+          isFallback={weatherData.isFallback}
+          isWaveEstimated={false}
+          showMoon
+          weatherLabel="天気・気温"
+          className="-mt-4"
+        />
+      )}
 
       {/* Selected Day's In-Depth Details */}
       {activeTide && (

@@ -139,14 +139,22 @@ export default function DashboardPage() {
 
       {/* Row 2: Marine Weather Conditions */}
       {weatherData ? (
-        <MarineWeatherCard weather={weatherData.current} />
+        <MarineWeatherCard
+          weather={weatherData.current}
+          isFallback={weatherData.isFallback}
+          isWaveEstimated={weatherData.isWaveEstimated}
+        />
       ) : (
         <div className="h-44 bg-slate-100 dark:bg-slate-900 rounded-3xl animate-pulse" />
       )}
 
       {/* Row 3: Hourly Matrix */}
       {weatherData && weatherData.hourly.length > 0 && (
-        <HourlyForecast hourly={weatherData.hourly} />
+        <HourlyForecast
+          hourly={weatherData.hourly}
+          isFallback={weatherData.isFallback}
+          isWaveEstimated={weatherData.isWaveEstimated}
+        />
       )}
 
       {/* Row 4: Recommended Target Fish & Spot Tips */}

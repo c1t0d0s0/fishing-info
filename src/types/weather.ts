@@ -66,4 +66,8 @@ export interface MarineWeatherResponse {
   hourly: HourlyForecastItem[];
   daily: DailyForecastItem[];
   updatedAt: string;
+  /** Open-Meteo から取得できず、すべて推定値で作ったとき true */
+  isFallback: boolean;
+  /** 波浪 (Marine API) だけ取得できず、波の値が既定値のとき true */
+  isWaveEstimated: boolean;
 }

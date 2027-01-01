@@ -170,6 +170,7 @@ export function generateDayTideInfo(
   const m = (date.getMonth() + 1).toString().padStart(2, "0");
   const d = date.getDate().toString().padStart(2, "0");
   const dateStr = `${y}-${m}-${d}`;
+  const tideStation = findNearestTideStation(lat, lng);
 
   const moonAge = calculateMoonAge(date);
   const tideType = getTideType(date);
@@ -266,5 +267,9 @@ export function generateDayTideInfo(
     eveningMazume: mazumeTimes.eveningMazume,
     extremes: filteredExtremes,
     hourlyPoints,
+    tideStation: {
+      name: tideStation.station.name,
+      distanceKm: Math.round(tideStation.distanceKm),
+    },
   };
 }

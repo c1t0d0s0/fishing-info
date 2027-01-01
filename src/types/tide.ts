@@ -25,4 +25,5 @@ export interface DayTideInfo {
   eveningMazume: { start: string; end: string }; // 夕マズメ (日の入り前後1時間)
   extremes: TideExtreme[]; // 満潮・干潮リスト
   hourlyPoints: TideHourlyPoint[]; // 24時間の潮位カーブ
+  tideStation: { name: string; distanceKm: number }; // 潮位の推算に使った気象庁の潮位表掲載地点
 }

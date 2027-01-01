@@ -298,6 +298,8 @@ function processForecastData(
     hourly: hourlyItems,
     daily: dailyItems,
     updatedAt: new Date().toISOString(),
+    isFallback: false,
+    isWaveEstimated: !marine?.hourly,
   };
 }
 
@@ -403,5 +405,7 @@ export function generateFallbackMarineWeather(
     hourly,
     daily,
     updatedAt: now.toISOString(),
+    isFallback: true,
+    isWaveEstimated: true,
   };
 }

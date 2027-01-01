@@ -9,12 +9,15 @@ import {
   Navigation2,
   CloudRain,
 } from "lucide-react";
+import DataSourceNote from "./DataSourceNote";
 
 interface MarineWeatherCardProps {
   weather: CurrentMarineWeather;
+  isFallback: boolean;
+  isWaveEstimated: boolean;
 }
 
-export default function MarineWeatherCard({ weather }: MarineWeatherCardProps) {
+export default function MarineWeatherCard({ weather, isFallback, isWaveEstimated }: MarineWeatherCardProps) {
   const {
     temperature,
     apparentTemperature,
@@ -278,6 +281,8 @@ export default function MarineWeatherCard({ weather }: MarineWeatherCardProps) {
           </div>
         </div>
       </div>
+
+      <DataSourceNote isFallback={isFallback} isWaveEstimated={isWaveEstimated} showSeaTemp />
     </div>
   );
 }

@@ -11,6 +11,9 @@ import {
   ArrowDownRight,
   Sparkles,
 } from "lucide-react";
+import { SourceNoteLine } from "./DataSourceNote";
+
+const JMA_TIDE_TABLE_URL = "https://www.data.jma.go.jp/kaiyou/db/tide/suisan/index.php";
 
 interface TideGraphCardProps {
   tideInfo: DayTideInfo;
@@ -596,6 +599,24 @@ export default function TideGraphCard({
           </span>
         </div>
       </div>
+
+      <SourceNoteLine
+        items={[
+          <>
+            潮位:{" "}
+            <a
+              href={JMA_TIDE_TABLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ocean-500 hover:underline"
+            >
+              気象庁
+            </a>
+            「{tideInfo.tideStation.name}」(約{tideInfo.tideStation.distanceKm}km) の調和定数から推算
+          </>,
+          "潮回り・日の出・マズメ: 天文計算",
+        ]}
+      />
     </div>
   );
 }
