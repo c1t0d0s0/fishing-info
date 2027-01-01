@@ -2,6 +2,10 @@ import Link from "next/link";
 import { Fish, ShieldCheck, Heart, Waves, Compass, CloudSun, Anchor, Calendar } from "lucide-react";
 
 export default function Footer() {
+  const startYear = 2026;
+  const currentYear = new Date().getFullYear();
+  const copyrightYear = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
+
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xs mt-16 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -97,7 +101,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <div>© {new Date().getFullYear()} c1t0d0s0  All rights reserved.</div>
+          <div>© {copyrightYear} c1t0d0s0  All rights reserved.</div>
           <div className="flex items-center gap-1">
             <span>Made with</span>
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
