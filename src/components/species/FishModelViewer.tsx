@@ -55,7 +55,8 @@ export default function FishModelViewer({ modelId, name, onClose }: FishModelVie
     observer.observe(stage);
 
     let fish: ReturnType<typeof createFish> = null;
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document); // タブが隠れている間の時間を飛ばす
 
     loadFish(fishModelAsset(), [modelId])
       .then(() => {
@@ -76,9 +77,10 @@ export default function FishModelViewer({ modelId, name, onClose }: FishModelVie
         controls.maxDistance = length * 5;
         controls.update();
 
-        clock.start();
-        renderer.setAnimationLoop(() => {
-          fish?.update(Math.min(clock.getDelta(), 0.1));
+        timer.reset();
+        renderer.setAnimationLoop((timestamp) => {
+          timer.update(timestamp);
+          fish?.update(Math.min(timer.getDelta(), 0.1));
           controls.update();
           renderer.render(scene, camera);
         });
@@ -92,6 +94,7 @@ export default function FishModelViewer({ modelId, name, onClose }: FishModelVie
     return () => {
       disposed = true;
       renderer.setAnimationLoop(null);
+      timer.dispose();
       observer.disconnect();
       controls.dispose();
       fish?.dispose();

@@ -1,4 +1,4 @@
-// 魚モデル ギャラリー (https://cda-social.github.io/fish/gallery.html) の 3D モデルがある魚種。
+// なちゃっと水族館「魚のモデル」 (https://cda-social.github.io/aquarium/models-gallery.html) の 3D モデルがある魚種。
 // モデル本体は public/fish-models/ (CC0 1.0)。
 export interface FishModel {
   /** fish-kit のモデル id（サムネイルのファイル名にも使う） */
@@ -25,12 +25,41 @@ export const FISH_MODELS: Readonly<Record<string, FishModel>> = {
   madai: { modelId: "madai" },
   isaki: { modelId: "isaki" },
   shibudai: { modelId: "shibudai" },
-  iwashi: { modelId: "katakuchi", modelName: "カタクチイワシ" },
+  shiira: { modelId: "shiira" },
+  bora: { modelId: "bora" },
+  hirame: { modelId: "hirame" },
+  shimaaji: { modelId: "shimaaji" },
+  mahaze: { modelId: "mahaze" },
+  kijihata: { modelId: "kijihata" },
+  sayori: { modelId: "sayori" },
+  kyusen: { modelId: "kyusen" },
+  ishidai: { modelId: "ishidai" },
+  torafugu: { modelId: "torafugu" },
+  nishin: { modelId: "nishin" },
+  shirogisu: { modelId: "shirogisu" },
+  kawahagi: { modelId: "kawahagi" },
+  kanpachi: { modelId: "kanpachi" },
+  katsuo: { modelId: "katsuo" },
+  hatahata: { modelId: "hatahata" },
+  konoshiro: { modelId: "konoshiro" },
+  hokke: { modelId: "hokke" },
+  ainame: { modelId: "ainame" },
+  akahata: { modelId: "akahata" },
+  kue: { modelId: "kue" },
+  "aigo-poison": { modelId: "aigo" },
+  "gonzui-poison": { modelId: "gonzui" },
+  "kusafugu-poison": { modelId: "kusafugu" },
+  iwashi: { modelId: "maiwashi", modelName: "マイワシ" },
+  karei: { modelId: "makogarei", modelName: "マコガレイ" },
+  ishimochi: { modelId: "shiroguchi", modelName: "シログチ" },
+  anago: { modelId: "maanago", modelName: "マアナゴ" },
+  sake: { modelId: "shirozake", modelName: "シロザケ" },
+  mejina: { modelId: "kuchibuto", modelName: "口太グレ" },
 };
 
 export const FISH_MODEL_CREDIT = {
-  label: "魚モデル: 魚モデル ギャラリー (CC0 1.0)",
-  url: "https://cda-social.github.io/fish/gallery.html",
+  label: "魚モデル: なちゃっと水族館 (CC0 1.0)",
+  url: "https://cda-social.github.io/aquarium/models-gallery.html",
 } as const;
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";

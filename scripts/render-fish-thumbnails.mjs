@@ -14,10 +14,14 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT_DIR = join(ROOT, "public/fish-models/thumbs");
 const IDS = [
   "aji", "seabass", "mebaru", "kasago", "saba", "tachiuo", "sawara", "kamasu",
-  "buri", "hiramasa", "kihada", "magochi", "kurodai", "madai", "isaki", "shibudai", "katakuchi",
+  "buri", "hiramasa", "kihada", "magochi", "kurodai", "madai", "isaki", "shibudai",
+  "shiira", "bora", "hirame", "shimaaji", "mahaze", "kijihata", "sayori", "kyusen",
+  "ishidai", "torafugu", "nishin", "shirogisu", "kawahagi", "kanpachi", "katsuo", "hatahata",
+  "konoshiro", "hokke", "ainame", "akahata", "kue", "aigo", "gonzui", "kusafugu",
+  "maiwashi", "makogarei", "shiroguchi", "maanago", "shirozake", "kuchibuto",
 ];
-// 止まった姿勢 (hover) が横向きにならない種類
-const MOTION = { tachiuo: "swim", mebaru: "swim" };
+// 止まった姿勢 (hover) だと横向きにならない、または小さく写る種類
+const MOTION = { tachiuo: "power", mebaru: "power" };
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".glb": "model/gltf-binary", ".webp": "image/webp" };
 
 const server = createServer(async (req, res) => {

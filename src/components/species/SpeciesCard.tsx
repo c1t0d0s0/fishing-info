@@ -252,7 +252,7 @@ export default function SpeciesCard({ species }: SpeciesCardProps) {
         </span>
       </div>
 
-      {/* 3D model thumbnail (魚モデル ギャラリー) */}
+      {/* 3D model thumbnail (なちゃっと水族館) */}
       <FishModelFigure id={id} name={name} />
 
       {/* 3. High-Density Key Specs Grid (Minimal Badges) */}
